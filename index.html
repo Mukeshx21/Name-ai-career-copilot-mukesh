@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="Get practical, AI-powered feedback on your resume with Gemini.">
+    <title>Resume Analyzer — Career Copilot</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Career Copilot home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>career<span class="brand-light">copilot</span></span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> Your next opportunity starts here</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">AI-POWERED CAREER TOOLKIT</p>
+        <h1 id="page-title">Make your resume<br><span>work harder for you.</span></h1>
+        <p class="intro-copy">Get thoughtful, actionable feedback on your resume, powered by Gemini. Bring a job description to see how well you match.</p>
+      </section>
+
+      <div class="workspace">
+        <form id="analyzer-form" class="analyzer-card">
+          <div class="card-heading">
+            <div>
+              <p class="step-label">YOUR PROFILE</p>
+              <h2>Let’s review your resume</h2>
+            </div>
+            <span class="secure-label"><span aria-hidden="true">⌑</span> Private by design</span>
+          </div>
+
+          <label class="field-label" for="api-key">Gemini API key <span class="required">*</span></label>
+          <div class="key-field">
+            <input id="api-key" name="apiKey" type="password" autocomplete="off" placeholder="Paste your API key" required>
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer">Get a key ↗</a>
+          </div>
+          <p class="field-hint">Used only for this request; your key is never saved. <a href="https://ai.google.dev/gemini-api/docs/api-key" target="_blank" rel="noreferrer">Learn more</a></p>
+
+          <label class="field-label resume-label" for="resume-file">Your resume <span class="required">*</span></label>
+          <label class="upload-area" for="resume-file">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <span class="upload-copy"><strong id="file-prompt">Choose a file</strong><span id="file-detail"> or drop it here</span><small>PDF or plain text · up to 20 MB</small></span>
+            <span class="browse-button">Browse files</span>
+          </label>
+          <input class="visually-hidden" id="resume-file" name="resumeFile" type="file" accept=".pdf,.txt,application/pdf,text/plain">
+          <p class="or-divider"><span>or paste your resume text</span></p>
+          <label class="visually-hidden" for="resume-text">Resume text</label>
+          <textarea id="resume-text" name="resumeText" rows="5" placeholder="Paste your resume here…"></textarea>
+
+          <label class="field-label job-label" for="job-description">Job description <span class="optional">OPTIONAL</span></label>
+          <textarea id="job-description" name="jobDescription" rows="4" placeholder="Paste a job description to get tailored match feedback…"></textarea>
+
+          <div class="privacy-note"><span aria-hidden="true">ⓘ</span><p>Your resume and job description are sent to Google Gemini to generate feedback. They aren’t stored by this app.</p></div>
+          <button class="analyze-button" id="analyze-button" type="submit">
+            <span>Analyze my resume</span><span aria-hidden="true">→</span>
+          </button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="results-card" aria-labelledby="results-title">
+          <div class="results-topline">
+            <span class="results-icon" aria-hidden="true">✦</span>
+            <span>YOUR RESULTS</span>
+          </div>
+          <div id="results-content" class="results-content" aria-live="polite">
+            <div class="empty-state">
+              <div class="empty-illustration" aria-hidden="true">
+                <span class="paper paper-back"></span>
+                <span class="paper paper-front"><i></i><i></i><i></i><b>✦</b></span>
+              </div>
+              <h2 id="results-title">Your insights will appear here</h2>
+              <p>Submit your resume when you’re ready. You’ll get a clear review with strengths, improvement areas, and practical next steps.</p>
+              <div class="result-qualities"><span>✦ Strengths</span><span>↗ Improvements</span><span>◎ Next steps</span></div>
+            </div>
+          </div>
+          <div class="results-footer"><span class="gemini-mark" aria-hidden="true">✳</span> Thoughtful feedback, powered by Gemini</div>
+        </aside>
+      </div>
+
+      <footer class="page-footer">
+        <span>Built to help you take the next step.</span>
+        <span>AI feedback is a starting point — your experience is what makes you stand out.</span>
+      </footer>
+    </main>
+  </body>
+</html>
